@@ -1,0 +1,41 @@
+﻿<Window x:Class="MIS_Clinic.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MIS_Clinic"
+        mc:Ignorable="d"
+        Title="Логин" Height="650" Width="1000"
+        MinHeight="600" MinWidth="800"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel>
+        <!-- Верхняя панель с ФИО -->
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Background="#EEE">
+            <Label x:Name="UserInfoLabel" Content="Вы вошли как:" Margin="10,5"/>
+        </StackPanel>
+
+        <!-- Меню -->
+        <Menu DockPanel.Dock="Top">
+            <!-- Администратор -->
+            <MenuItem x:Name="AdminMenu" Header="Администрирование">
+                <MenuItem Header="Ведение справочников" Click="BtnDictionaries_Click"/>
+                <MenuItem Header="Формирование расписания" Click="BtnSchedule_Click"/>
+            </MenuItem>
+
+            <!-- Врач (пример) -->
+            <MenuItem x:Name="DoctorMenu" Header="Приём пациентов">
+                <MenuItem Header="Мои записи"/>
+            </MenuItem>
+
+            <!-- Оператор (пример) -->
+            <MenuItem x:Name="OperatorMenu" Header="Регистратура">
+                <MenuItem Header="Запись на приём"/>
+            </MenuItem>
+        </Menu>
+
+        <!-- Основная область -->
+        <Grid>
+            <TextBlock Text="Добро пожаловать!" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20"/>
+        </Grid>
+    </DockPanel>
+</Window>

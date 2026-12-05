@@ -1,0 +1,52 @@
+﻿<Window x:Class="MIS_Clinic.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MIS_Clinic"
+        mc:Ignorable="d"
+        Title="Логин" Height="650" Width="1000"
+        MinHeight="600" MinWidth="800"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="3*"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Grid Grid.Row="1" Grid.Column="1" Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="1*"/>
+                <RowDefinition Height="2*"/>
+                <RowDefinition Height="2*"/>
+                <RowDefinition Height="1*"/>
+            </Grid.RowDefinitions>
+            <TextBlock FontSize="18" VerticalAlignment="Center" HorizontalAlignment="Center">Введите логин и пароль</TextBlock>
+            <Grid Grid.Row="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="1*"/>
+                    <RowDefinition Height="2*"/>
+                </Grid.RowDefinitions>
+                <TextBlock FontSize="16" VerticalAlignment="Center" HorizontalAlignment="Left">Логин:</TextBlock>
+                <TextBox x:Name="TxtLogin" Margin="0,10,0,30" Grid.Row ="1" MaxLength="20"/>
+            </Grid>
+            <Grid Grid.Row="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="1*"/>
+                    <RowDefinition Height="2*"/>
+                </Grid.RowDefinitions>
+                <TextBlock FontSize="16" HorizontalAlignment="Left" VerticalAlignment="Center">Пароль:</TextBlock>
+                <PasswordBox x:Name="TxtPassword" Margin="0,10,0,30" Grid.Row ="1" MaxLength="255"/>
+            </Grid>
+            <Button x:Name="BtnLogin" Grid.Row="3" FontSize="18" Margin="10,10,10,0" Height="40" VerticalAlignment="Top" Click="BtnLogin_Click">Войти</Button>
+        </Grid>
+        <Label x:Name="UserInfoLabel" Grid.Row="1" Grid.Column="0"></Label>
+    </Grid>
+
+    </Window>
+
