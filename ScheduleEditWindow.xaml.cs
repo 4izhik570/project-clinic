@@ -29,7 +29,7 @@ namespace MIS_Clinic
         private readonly int _empId;
         private readonly int _dayId;
         private int? _scheduleId;
-        private int? _statusId;
+        //private int? _statusId;
 
         /// <summary>true, если пользователь сохранил или удалил запись.</summary>
         public bool Changed { get; private set; }

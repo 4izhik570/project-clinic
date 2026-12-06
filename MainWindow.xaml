@@ -19,7 +19,8 @@
             <!-- Администратор -->
             <MenuItem x:Name="AdminMenu" Header="Администрирование">
                 <MenuItem Header="Ведение справочников" Click="BtnDictionaries_Click"/>
-                <MenuItem Header="Формирование расписания" Click="BtnSchedule_Click"/>
+                <MenuItem Header="Формирование расписания поликлиники" Click="BtnSchedule_Click"/>
+                <MenuItem Header="Формирование расписания приёма" Click="BtnVisitSchedule_Click"/>
             </MenuItem>
 
             <!-- Врач (пример) -->
@@ -29,7 +30,7 @@
 
             <!-- Оператор (пример) -->
             <MenuItem x:Name="OperatorMenu" Header="Регистратура">
-                <MenuItem Header="Запись на приём"/>
+                <MenuItem Header="Запись на приём" Click="BtnAppointment_Click"/>
             </MenuItem>
         </Menu>
 

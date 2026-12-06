@@ -64,6 +64,18 @@ namespace MIS_Clinic
             ScheduleWindow win = new ScheduleWindow();
             win.ShowDialog();
         }
+
+        private void BtnVisitSchedule_Click(object sender, RoutedEventArgs e)
+        {
+            VisitScheduleWindow win = new VisitScheduleWindow();
+            win.ShowDialog();
+        }
+
+        private void BtnAppointment_Click(object sender, RoutedEventArgs e)
+        {
+            AppointmentWindow win = new AppointmentWindow();
+            win.ShowDialog();
+        }
     }
     public class UserSession
     {
