@@ -98,7 +98,14 @@ namespace MIS_Clinic
                         var wf = r.GetTimeSpan(3);
                         var wt = r.GetTimeSpan(4);
                         string statusName = r.IsDBNull(5) ? null : r.GetString(5);
-                        string timeText = $"{wf:hh\\:mm}–{wt:hh\\:mm}";
+
+                        // Если врач болеет или в отпуске — время не показываем
+                        bool hideTime = statusName == "болеет" || statusName == "в отпуске";
+
+                        string timeText = hideTime
+                            ? "—"
+                            : $"{wf:hh\\:mm}–{wt:hh\\:mm}";
+
                         rows[key][dayId] = new ScheduleCell(timeText, statusName);
                     }
                 }

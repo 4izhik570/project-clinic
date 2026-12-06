@@ -43,6 +43,7 @@ namespace MIS_Clinic
             TxtEmp.Text = empFio;
             TxtDay.Text = dayName;
 
+            CmbStatus.SelectionChanged += CmbStatus_SelectionChanged;
             LoadStatuses();
             LoadExisting();
         }
@@ -64,9 +65,10 @@ namespace MIS_Clinic
             using var conn = new NpgsqlConnection(ConnString);
             conn.Open();
             using var cmd = new NpgsqlCommand(@"
-            SELECT ID, workfrom, workto, statusID
-            FROM schedule
-            WHERE empID = @e AND dayweekID = @d", conn);
+        SELECT s.ID, s.workfrom, s.workto, s.statusID, st.name
+        FROM schedule s
+        LEFT JOIN status st ON st.ID = s.statusID
+        WHERE s.empID = @e AND s.dayweekID = @d", conn);
             cmd.Parameters.AddWithValue("@e", _empId);
             cmd.Parameters.AddWithValue("@d", _dayId);
 
@@ -74,9 +76,23 @@ namespace MIS_Clinic
             if (r.Read())
             {
                 _scheduleId = r.GetInt32(0);
-                TxtWorkFrom.Text = r.GetTimeSpan(1).ToString(@"hh\:mm");
-                TxtWorkTo.Text = r.GetTimeSpan(2).ToString(@"hh\:mm");
                 CmbStatus.SelectedValue = r.GetInt32(3);
+
+                string statusName = r.IsDBNull(4) ? null : r.GetString(4);
+                bool hideTime = statusName == "болеет" || statusName == "в отпуске";
+
+                if (hideTime)
+                {
+                    TxtWorkFrom.Text = "";
+                    TxtWorkTo.Text = "";
+                    TxtWorkFrom.IsEnabled = false;
+                    TxtWorkTo.IsEnabled = false;
+                }
+                else
+                {
+                    TxtWorkFrom.Text = r.GetTimeSpan(1).ToString(@"hh\:mm");
+                    TxtWorkTo.Text = r.GetTimeSpan(2).ToString(@"hh\:mm");
+                }
             }
             else
             {
@@ -94,21 +110,27 @@ namespace MIS_Clinic
                 MessageBox.Show("Выберите статус.");
                 return;
             }
-            //if (!(CmbStatus.SelectedValue.ToString() == "болеет") && !(CmbStatus.SelectedValue.ToString() == "в отпуске"))
-            //{
-            //}
 
-            if (!TimeSpan.TryParse(TxtWorkFrom.Text, out var wf) ||
-                !TimeSpan.TryParse(TxtWorkTo.Text, out var wt))
+            string statusName = (CmbStatus.SelectedItem as ComboItem)?.Name;
+            bool noTime = statusName == "болеет" || statusName == "в отпуске";
+
+            TimeSpan wf = default, wt = default;
+
+            if (!noTime)
             {
-                MessageBox.Show("Неверный формат времени. Ожидается ЧЧ:ММ.");
-                return;
+                if (!TimeSpan.TryParse(TxtWorkFrom.Text, out wf) ||
+                    !TimeSpan.TryParse(TxtWorkTo.Text, out wt))
+                {
+                    MessageBox.Show("Неверный формат времени. Ожидается ЧЧ:ММ.");
+                    return;
+                }
+                if (wf >= wt)
+                {
+                    MessageBox.Show("Время начала должно быть меньше времени окончания.");
+                    return;
+                }
             }
-            if (wf >= wt)
-            {
-                MessageBox.Show("Время начала должно быть меньше времени окончания.");
-                return;
-            }
+
             try
             {
                 using var conn = new NpgsqlConnection(ConnString);
@@ -116,26 +138,41 @@ namespace MIS_Clinic
 
                 if (_scheduleId.HasValue)
                 {
-                    using var cmd = new NpgsqlCommand(@"
+                    // Если статус «болеет»/«в отпуске» — обнуляем время
+                    if (noTime)
+                    {
+                        using var cmd = new NpgsqlCommand(@"
+                    UPDATE schedule
+                    SET workfrom = '00:00', workto = '00:00', statusID = @st
+                    WHERE ID = @id", conn);
+                        cmd.Parameters.AddWithValue("@st", (int)CmbStatus.SelectedValue);
+                        cmd.Parameters.AddWithValue("@id", _scheduleId.Value);
+                        cmd.ExecuteNonQuery();
+                    }
+                    else
+                    {
+                        using var cmd = new NpgsqlCommand(@"
                     UPDATE schedule
                     SET workfrom = @wf, workto = @wt, statusID = @st
                     WHERE ID = @id", conn);
-                    cmd.Parameters.AddWithValue("@wf", wf);
-                    cmd.Parameters.AddWithValue("@wt", wt);
-                    cmd.Parameters.AddWithValue("@st", (int)CmbStatus.SelectedValue);
-                    cmd.Parameters.AddWithValue("@id", _scheduleId.Value);
-                    cmd.ExecuteNonQuery();
+                        cmd.Parameters.AddWithValue("@wf", wf);
+                        cmd.Parameters.AddWithValue("@wt", wt);
+                        cmd.Parameters.AddWithValue("@st", (int)CmbStatus.SelectedValue);
+                        cmd.Parameters.AddWithValue("@id", _scheduleId.Value);
+                        cmd.ExecuteNonQuery();
+                    }
                 }
                 else
                 {
+                    // INSERT
                     using var cmd = new NpgsqlCommand(@"
-                    INSERT INTO schedule (empID, dayweekID, workfrom, workto, statusID)
-                    VALUES (@e, @d, @wf, @wt, @st)
-                    RETURNING ID", conn);
+                INSERT INTO schedule (empID, dayweekID, workfrom, workto, statusID)
+                VALUES (@e, @d, @wf, @wt, @st)
+                RETURNING ID", conn);
                     cmd.Parameters.AddWithValue("@e", _empId);
                     cmd.Parameters.AddWithValue("@d", _dayId);
-                    cmd.Parameters.AddWithValue("@wf", wf);
-                    cmd.Parameters.AddWithValue("@wt", wt);
+                    cmd.Parameters.AddWithValue("@wf", noTime ? TimeSpan.Zero : wf);
+                    cmd.Parameters.AddWithValue("@wt", noTime ? TimeSpan.Zero : wt);
                     cmd.Parameters.AddWithValue("@st", (int)CmbStatus.SelectedValue);
                     _scheduleId = (int)cmd.ExecuteScalar();
                 }
@@ -180,6 +217,28 @@ namespace MIS_Clinic
             catch (Exception ex)
             {
                 MessageBox.Show($"Ошибка удаления: {ex.Message}");
+            }
+        }
+
+        private void CmbStatus_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (CmbStatus.SelectedItem is not ComboItem item) return;
+
+            bool hideTime = item.Name == "болеет" || item.Name == "в отпуске";
+
+            TxtWorkFrom.IsEnabled = !hideTime;
+            TxtWorkTo.IsEnabled = !hideTime;
+
+            if (hideTime)
+            {
+                TxtWorkFrom.Text = "";
+                TxtWorkTo.Text = "";
+            }
+            else if (string.IsNullOrWhiteSpace(TxtWorkFrom.Text))
+            {
+                // вернули «работает» — подставляем значения по умолчанию
+                TxtWorkFrom.Text = "09:00";
+                TxtWorkTo.Text = "18:00";
             }
         }
     }

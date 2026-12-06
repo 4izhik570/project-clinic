@@ -35,7 +35,7 @@
 
         <TextBlock Grid.Row="4" Grid.Column="0" Text="Статус:" VerticalAlignment="Center" Margin="0,10,0,0"/>
         <ComboBox  Grid.Row="4" Grid.Column="1" x:Name="CmbStatus" DisplayMemberPath="Name"
-                   SelectedValuePath="Id" Height="28" Margin="0,10,0,0"/>
+                   SelectedValuePath="Id" Height="28" Margin="0,10,0,0" SelectionChanged="CmbStatus_SelectionChanged"/>
 
         <StackPanel Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2"
                     Orientation="Horizontal" HorizontalAlignment="Right"
