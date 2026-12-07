@@ -76,6 +76,12 @@ namespace MIS_Clinic
             AppointmentWindow win = new AppointmentWindow();
             win.ShowDialog();
         }
+
+        private void BtnDictEmployees_Click(object sender, RoutedEventArgs e)
+        {
+            EmployeesWindow win = new EmployeesWindow();
+            win.ShowDialog();
+        }
     }
     public class UserSession
     {

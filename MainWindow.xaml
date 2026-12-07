@@ -21,6 +21,7 @@
                 <MenuItem Header="Ведение справочников" Click="BtnDictionaries_Click"/>
                 <MenuItem Header="Формирование расписания поликлиники" Click="BtnSchedule_Click"/>
                 <MenuItem Header="Формирование расписания приёма" Click="BtnVisitSchedule_Click"/>
+                <MenuItem Header="Ведение справочника врачей" Click="BtnDictEmployees_Click"/>
             </MenuItem>
 
             <!-- Врач (пример) -->
