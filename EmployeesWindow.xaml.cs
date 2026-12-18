@@ -14,9 +14,6 @@ using System.Windows.Shapes;
 
 namespace MIS_Clinic
 {
-    /// <summary>
-    /// Логика взаимодействия для EmployeesWindow.xaml
-    /// </summary>
     public partial class EmployeesWindow : Window
     {
         private string ConnString = System.Configuration.ConfigurationManager.ConnectionStrings["MyConnection"].ConnectionString;

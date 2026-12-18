@@ -15,10 +15,6 @@ using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace MIS_Clinic
 {
-    /// <summary>
-    /// Логика взаимодействия для VisitScheduleWindow.xaml
-    /// </summary>
-    /// 
     public partial class VisitScheduleWindow : Window
     {
         private string ConnString = System.Configuration.ConfigurationManager.ConnectionStrings["MyConnection"].ConnectionString;

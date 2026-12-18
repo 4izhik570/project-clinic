@@ -14,10 +14,6 @@ using System.Windows.Shapes;
 
 namespace MIS_Clinic
 {
-    /// <summary>
-    /// Логика взаимодействия для AppointmentWindow.xaml
-    /// </summary>
-    /// public partial class AppointmentWindow : Window
     public partial class AppointmentWindow : Window
     {
     private string ConnString = System.Configuration.ConfigurationManager.ConnectionStrings["MyConnection"].ConnectionString;
@@ -210,7 +206,7 @@ namespace MIS_Clinic
                 return;
             }
 
-            // Слот свободен — запросить СНИЛС
+            // Слот свободен — запросить СНИЛС (но вместо него регистратор выбирает из списка ФИО)
             var dlg = new AppointmentInputWindow(dateKey, row.TimeLabel)
             {
                 Owner = this

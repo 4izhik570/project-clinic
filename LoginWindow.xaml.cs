@@ -1,4 +1,7 @@
-﻿using Npgsql;
+﻿using Microsoft.EntityFrameworkCore;
+using MIS_Clinic.ModelsMVVM;
+using MIS_Clinic.ViewModelsMVVM;
+using Npgsql;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -13,64 +16,38 @@ using System.Windows.Shapes;
 
 namespace MIS_Clinic
 {
-    /// <summary>
-    /// Логика взаимодействия для LoginWindow.xaml
-    /// </summary>
     public partial class LoginWindow : Window
     {
+        private readonly LoginWindowViewModel _viewModel;
+
         public LoginWindow()
         {
             InitializeComponent();
+
+            _viewModel = new LoginWindowViewModel(new AuthService());
+            this.DataContext = _viewModel;
+
+            _viewModel.LoginSuccessful += OnLoginSuccessful;
+            _viewModel.LoginFailed += OnLoginFailed;
         }
 
-        private void BtnLogin_Click(object sender, RoutedEventArgs e)
+        private void OnLoginSuccessful(UserSession session)
         {
-            string login = TxtLogin.Text;
-            string password = TxtPassword.Password; // Используйте PasswordBox
+            var mainWindow = new MainWindow(session);
+            mainWindow.Show();
+            this.Close();
+        }
 
-            string connString = System.Configuration.ConfigurationManager.ConnectionStrings["MyConnection"].ConnectionString;
+        private void OnLoginFailed(string message)
+        {
+            MessageBox.Show(message, "Ошибка входа",
+                MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
 
-            using (var conn = new NpgsqlConnection(connString))
-            {
-                conn.Open();
-                // Запрос с учетом схемы
-                string sql = @"SELECT u.ID, u.login, r.name, COALESCE(e.fio, op.fio, 'ФИО не указано') AS Fio, e.ID AS EmpID
-                                FROM sysuser u
-                                JOIN sysrole r ON u.sysroleID = r.ID
-                                LEFT JOIN emp e ON e.sysuserID = u.ID
-                                LEFT JOIN sysoperator op ON op.sysuserID = u.ID
-                                WHERE u.login = @login AND u.password_hash = @password";
-
-                using (var cmd = new NpgsqlCommand(sql, conn))
-                {
-                    cmd.Parameters.AddWithValue("@login", login);
-                    cmd.Parameters.AddWithValue("@password", password);
-
-                    using (var reader = cmd.ExecuteReader())
-                    {
-                        if (reader.Read())
-                        {
-                            var session = new UserSession
-                            {
-                                UserId = reader.GetInt32(0),
-                                Login = reader.GetString(1),
-                                RoleName = reader.GetString(2), // Предполагаем, что роль хранится как строка
-                                Fio = reader.IsDBNull(3) ? "Неизвестно" : reader.GetString(3),
-                                EmpId = reader.IsDBNull(4) ? (int?)null : reader.GetInt32(4)
-                            };
-
-                            // Открываем главное окно
-                            var mainWindow = new MainWindow(session);
-                            mainWindow.Show();
-                            this.Close();
-                        }
-                        else
-                        {
-                            MessageBox.Show("Неверный логин или пароль!");
-                        }
-                    }
-                }
-            }
+        private void TxtPassword_PasswordChanged(object sender, RoutedEventArgs e)
+        {
+            if (DataContext is LoginWindowViewModel vm)
+                vm.Password = TxtPassword.Password;
         }
     }
 }

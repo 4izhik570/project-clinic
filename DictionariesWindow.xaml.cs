@@ -14,9 +14,6 @@ using System.Windows.Shapes;
 
 namespace MIS_Clinic
 {
-    /// <summary>
-    /// Логика взаимодействия для DictionariesWindow.xaml
-    /// </summary>
     public partial class DictionariesWindow : Window
     {
         private string ConnString = System.Configuration.ConfigurationManager.ConnectionStrings["MyConnection"].ConnectionString;
@@ -112,7 +109,7 @@ namespace MIS_Clinic
             adapter.DeleteCommand = delete;
             adapter.UpdateCommand = update;
 
-            using var builder = new NpgsqlCommandBuilder(adapter);
+            //using var builder = new NpgsqlCommandBuilder(adapter);
             adapter.Update(dt);
             dt.AcceptChanges();
         }

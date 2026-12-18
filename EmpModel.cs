@@ -15,4 +15,16 @@
         public string CategoryName { get; set; }
         public string SysUserLogin { get; set; }
     }
+    public class ComboItem
+    {
+        public int Id { get; set; }
+        public string Name { get; set; }
+        public string Display => Name;
+    }
+    public class PatientItem
+    {
+        public string Snils { get; set; }      // скрытое значение (ID)
+        public string Fio { get; set; }        // отображаемый текст
+        public string Display => $"{Fio} ({Snils})"; // можно показывать и то, и другое
+    }
 }

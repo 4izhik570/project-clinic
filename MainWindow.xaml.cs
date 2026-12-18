@@ -8,12 +8,10 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using static System.Collections.Specialized.BitVector32;
 
 namespace MIS_Clinic
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
         private UserSession _currentUser;
@@ -58,37 +56,38 @@ namespace MIS_Clinic
             win.ShowDialog();
         }
 
-        // Обработчик кнопки "Расписание"
+        // Обработчик кнопки "Формирование расписания поликлиники"
         private void BtnSchedule_Click(object sender, RoutedEventArgs e)
         {
             ScheduleWindow win = new ScheduleWindow();
             win.ShowDialog();
         }
-
+        // Обработчик кнопки "Формирование расписания приёма"
         private void BtnVisitSchedule_Click(object sender, RoutedEventArgs e)
         {
             VisitScheduleWindow win = new VisitScheduleWindow();
             win.ShowDialog();
         }
-
+        // Обработчик кнопки "Запись на приём"
         private void BtnAppointment_Click(object sender, RoutedEventArgs e)
         {
             AppointmentWindow win = new AppointmentWindow();
             win.ShowDialog();
         }
-
+        // Обработчик кнопки "Ведение справочника врачей"
         private void BtnDictEmployees_Click(object sender, RoutedEventArgs e)
         {
             EmployeesWindow win = new EmployeesWindow();
             win.ShowDialog();
         }
-    }
-    public class UserSession
-    {
-        public int UserId { get; set; }
-        public string Login { get; set; }
-        public string RoleName { get; set; }
-        public string Fio { get; set; }
-        public int? EmpId { get; set; } // Если это врач
+        // Обработчик кнопки "Мои записи"
+        private void BtnMyVisits_Click(object sender, RoutedEventArgs e)
+        {
+            if (_currentUser.EmpId is int empId)
+            {
+                DoctorWindow win = new DoctorWindow(empId, _currentUser.Fio);
+                win.ShowDialog();
+            }
+        }
     }
 }

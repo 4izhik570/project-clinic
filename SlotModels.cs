@@ -1,11 +1,5 @@
 ﻿namespace MIS_Clinic
 {
-    public class ComboItem
-    {
-        public int Id { get; set; }
-        public string Name { get; set; }
-        public string Display => Name;
-    }
     public class SlotCell
     {
         public int VisitScheduleId { get; set; }   // ID строки в visitschedule

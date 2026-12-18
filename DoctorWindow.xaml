@@ -1,0 +1,32 @@
+﻿<Window x:Class="MIS_Clinic.DoctorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MIS_Clinic"
+        mc:Ignorable="d"
+        Title="Врач - расписание приёма на сегодня" Height="450" Width="800">
+    <DockPanel Margin="10">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="{Binding CurrentDate, StringFormat=Дата: dd.MM.yyyy}"
+                       FontWeight="Bold" VerticalAlignment="Center"/>
+            <Button Content="Обновить" Command="{Binding LoadVisitsCommand}"
+                    Margin="16,0,0,0" Width="100" Height="28"/>
+            <Button Content="Открыть приём" Command="{Binding OpenVisitCommand}" CommandParameter="{Binding SelectedVisit}" Width="100" Height="28" Margin="16,0,0,0"/>
+        </StackPanel>
+
+        <DataGrid ItemsSource="{Binding Visits}"
+                  SelectedItem="{Binding SelectedVisit}"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  CanUserAddRows="False"
+                  RowHeight="30">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Время" Binding="{Binding VFrom, StringFormat=HH:mm}" Width="70"/>
+                <DataGridTextColumn Header="СНИЛС" Binding="{Binding PatientSnils}" Width="140"/>
+                <DataGridTextColumn Header="Пациент" Binding="{Binding PatientFio}" Width="*"/>
+                <DataGridTextColumn Header="Диагноз" Binding="{Binding MainDiagName}" Width="200"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>

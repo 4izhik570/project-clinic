@@ -16,16 +16,25 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <TextBlock Grid.Row="0" x:Name="TxtSlotInfo" FontWeight="Bold" Margin="0,0,0,12"/>
+        <TextBlock Grid.Row="0" Text="{Binding SlotInfo}" FontWeight="Bold" Margin="0,0,0,12"/>
 
-        <TextBlock Grid.Row="1" Text="СНИЛС пациента (14 символов):" Margin="0,0,0,4"/>
-        <TextBox Grid.Row="2" x:Name="TxtSnils" Height="28" MaxLength="14"/>
+        <TextBlock Grid.Row="1" Text="Пациент:" Margin="0,0,0,4"/>
+
+        <ComboBox Grid.Row="2" 
+                  ItemsSource="{Binding Patients}"
+                  SelectedItem="{Binding SelectedPatient, UpdateSourceTrigger=PropertyChanged}"
+                  DisplayMemberPath="Fio"
+                  Height="28"
+                  IsEditable="True"
+                  IsTextSearchEnabled="True"
+                  TextSearch.TextPath="Fio"/>
 
         <StackPanel Grid.Row="3" Orientation="Horizontal"
                     HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,20,0,0">
             <Button Content="Записать" Width="110" Height="32" Margin="0,0,10,0"
-                    IsDefault="True" Click="BtnOk_Click"/>
-            <Button Content="Отмена" Width="100" Height="32" IsCancel="True"/>
+                    IsDefault="True" Command="{Binding SaveCommand}"/>
+            <Button Content="Отмена" Width="100" Height="32" 
+                    IsCancel="True" Command="{Binding CancelCommand}"/>
         </StackPanel>
     </Grid>
 </Window>

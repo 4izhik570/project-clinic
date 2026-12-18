@@ -33,19 +33,19 @@
                     <RowDefinition Height="2*"/>
                 </Grid.RowDefinitions>
                 <TextBlock FontSize="16" VerticalAlignment="Center" HorizontalAlignment="Left">Логин:</TextBlock>
-                <TextBox x:Name="TxtLogin" Margin="0,10,0,30" Grid.Row ="1" MaxLength="20"/>
+                <TextBox x:Name="TxtLogin" Text="{Binding Login, UpdateSourceTrigger=PropertyChanged}" Margin="0,10,0,30" Grid.Row ="1" MaxLength="20"/>
             </Grid>
             <Grid Grid.Row="2">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="1*"/>
                     <RowDefinition Height="2*"/>
                 </Grid.RowDefinitions>
+                <!--Password не биндится, это сделано для безопасности-->
                 <TextBlock FontSize="16" HorizontalAlignment="Left" VerticalAlignment="Center">Пароль:</TextBlock>
-                <PasswordBox x:Name="TxtPassword" Margin="0,10,0,30" Grid.Row ="1" MaxLength="255"/>
+                <PasswordBox x:Name="TxtPassword"  Margin="0,10,0,30" Grid.Row ="1" MaxLength="255" PasswordChanged="TxtPassword_PasswordChanged"/>
             </Grid>
-            <Button x:Name="BtnLogin" Grid.Row="3" FontSize="18" Margin="10,10,10,0" Height="40" VerticalAlignment="Top" Click="BtnLogin_Click">Войти</Button>
+            <Button x:Name="BtnLogin" Grid.Row="3" Command="{Binding ExecuteLoginCommand}" Content="Войти" />
         </Grid>
-        <Label x:Name="UserInfoLabel" Grid.Row="1" Grid.Column="0"></Label>
     </Grid>
 
     </Window>

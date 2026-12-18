@@ -26,7 +26,7 @@
 
             <!-- Врач (пример) -->
             <MenuItem x:Name="DoctorMenu" Header="Приём пациентов">
-                <MenuItem Header="Мои записи"/>
+                <MenuItem Header="Мои записи" Click="BtnMyVisits_Click"/>
             </MenuItem>
 
             <!-- Оператор (пример) -->

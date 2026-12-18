@@ -1,0 +1,38 @@
+﻿<Window x:Class="MIS_Clinic.VisitWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MIS_Clinic"
+        mc:Ignorable="d"
+        Title="Диагноз" Height="450" Width="800">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="{Binding PatientFio}" FontWeight="Bold" FontSize="16"/>
+        <TextBlock Grid.Row="1" Text="{Binding PatientSnils, StringFormat=СНИЛС: {0}}" Foreground="Gray"/>
+        <TextBlock Grid.Row="2" Text="{Binding VisitTime, StringFormat=Время: {0}}" Foreground="Gray"/>
+
+        <StackPanel Grid.Row="3" Margin="0,15,0,0">
+            <TextBlock Text="Диагноз:"/>
+            <ComboBox ItemsSource="{Binding Diagnoses}"
+                      SelectedItem="{Binding SelectedDiagnosis}"
+                      DisplayMemberPath="Name"
+                      Height="28" Margin="0,4,0,0"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal"
+                    HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,20,0,0">
+            <Button Content="Сохранить диагноз" Command="{Binding SaveDiagnosisCommand}"
+                    Width="170" Height="32" Margin="0,0,10,0"/>
+            <Button Content="Назначить процедуры" Command="{Binding OpenProceduresCommand}"
+                    Width="190" Height="32"/>
+        </StackPanel>
+    </Grid>
+</Window>
