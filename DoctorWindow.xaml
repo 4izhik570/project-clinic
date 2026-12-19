@@ -12,7 +12,7 @@
                        FontWeight="Bold" VerticalAlignment="Center"/>
             <Button Content="Обновить" Command="{Binding LoadVisitsCommand}"
                     Margin="16,0,0,0" Width="100" Height="28"/>
-            <Button Content="Открыть приём" Command="{Binding OpenVisitCommand}" CommandParameter="{Binding SelectedVisit}" Width="100" Height="28" Margin="16,0,0,0"/>
+            <Button Content="Открыть приём" Command="{Binding OpenVisitCommand}" Width="100" Height="28" Margin="16,0,0,0"/>
         </StackPanel>
 
         <DataGrid ItemsSource="{Binding Visits}"

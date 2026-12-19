@@ -15,7 +15,7 @@
             <Button Content="Удалить выбранного" Width="160" Height="32" Margin="0,0,10,0" Click="BtnDelete_Click"/>
             <Button Content="Сохранить изменения" Width="160" Height="32" Margin="0,0,10,0" Click="BtnSave_Click"/>
             <Button Content="Обновить" Width="100" Height="32" Margin="0,0,10,0" Click="BtnRefresh_Click"/>
-            <Button Content="Закрыть" Width="100" Height="32" IsCancel="True"/>
+            <Button Content="Выйти" Width="100" Height="32" IsCancel="True"/>
         </StackPanel>
 
         <DataGrid x:Name="GridEmp" 

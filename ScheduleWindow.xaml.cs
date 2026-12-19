@@ -53,7 +53,7 @@ namespace MIS_Clinic
         private DataTable BuildScheduleMatrix()
         {
             var dt = new DataTable();
-            dt.Columns.Add("Fio", typeof(string));
+            dt.Columns.Add("ФИО", typeof(string));
 
             _days = new List<(int Id, string Name)>();
             using (var conn = new NpgsqlConnection(ConnString))
@@ -126,7 +126,7 @@ namespace MIS_Clinic
             foreach (var ((empId, fio), byDay) in rows)
             {
                 var row = dt.NewRow();
-                row["Fio"] = fio;
+                row["ФИО"] = fio;
                 foreach (var d in _days)
                 {
                     if (byDay.TryGetValue(d.Id, out var cell))
@@ -155,7 +155,7 @@ namespace MIS_Clinic
 
             // Строка
             if (GridScheduleMatrix.CurrentItem is not DataRowView rowView) return;
-            string fio = rowView["Fio"]?.ToString();
+            string fio = rowView["ФИО"]?.ToString();
             if (string.IsNullOrEmpty(fio) || !_empIdByFio.TryGetValue(fio, out int empId)) return;
 
             // День недели — по индексу колонки (colIndex - 1, т.к. 0 — Fio)

@@ -10,31 +10,92 @@
         WindowStartupLocation="CenterScreen">
     <DockPanel>
         <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="10">
-            <Button Content="Сохранить изменения" Width="180" Height="30" Margin="0,0,10,0" Click="BtnSaveAll_Click"/>
-            <Button Content="Обновить" Width="120" Height="30" Click="BtnRefresh_Click"/>
+            <Button Content="Сохранить изменения" Width="180" Height="30" Margin="0,0,10,0"
+                    Command="{Binding SaveAllCommand}"/>
+            <Button Content="Обновить" Width="120" Height="30" Margin="0,0,10,0"
+                    Command="{Binding LoadAllCommand}"/>
+            <Button Content="Удалить выбранное" Width="160" Height="30" Margin="0,0,10,0"
+                    Click="BtnDeleteSelected_Click"/>
         </StackPanel>
 
         <TabControl x:Name="Tabs" Margin="10">
             <TabItem Header="Специальности (spec)">
-                <DataGrid x:Name="GridSpec" AutoGenerateColumns="True" CanUserAddRows="True" CanUserDeleteRows="True"/>
+                <DataGrid ItemsSource="{Binding Specs}"
+              AutoGenerateColumns="False"
+              CanUserAddRows="True" CanUserDeleteRows="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Название"
+                                Binding="{Binding Name, UpdateSourceTrigger=PropertyChanged}"
+                                Width="*"/>
+
+                        <DataGridTextColumn Header="Время (мин)"
+                                Binding="{Binding VMinutes, UpdateSourceTrigger=PropertyChanged}"
+                                Width="140"/>
+                    </DataGrid.Columns>
+                </DataGrid>
             </TabItem>
+
             <TabItem Header="Категории (category)">
-                <DataGrid x:Name="GridCategory" AutoGenerateColumns="True" CanUserAddRows="True" CanUserDeleteRows="True"/>
+                <DataGrid ItemsSource="{Binding Categories}"
+                          AutoGenerateColumns="False"
+                          CanUserAddRows="True" CanUserDeleteRows="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Название" Binding="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
             </TabItem>
+
             <TabItem Header="Виды процедур (typecase)">
-                <DataGrid x:Name="GridTypecase" AutoGenerateColumns="True" CanUserAddRows="True" CanUserDeleteRows="True"/>
+                <DataGrid ItemsSource="{Binding TypeCases}"
+                          AutoGenerateColumns="False"
+                          CanUserAddRows="True" CanUserDeleteRows="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Название" Binding="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
             </TabItem>
+
             <TabItem Header="Диагнозы (maindiag)">
-                <DataGrid x:Name="GridMaindiag" AutoGenerateColumns="True" CanUserAddRows="True" CanUserDeleteRows="True"/>
+                <DataGrid ItemsSource="{Binding MainDiags}"
+                          AutoGenerateColumns="False"
+                          CanUserAddRows="True" CanUserDeleteRows="True">
+                    <DataGrid.Columns>
+                        <!-- ID редактируемый — char(5) -->
+                        <DataGridTextColumn Header="Код" Binding="{Binding Id, UpdateSourceTrigger=PropertyChanged}" Width="120"/>
+                        <DataGridTextColumn Header="Название" Binding="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
             </TabItem>
+
             <TabItem Header="Улицы (street)">
-                <DataGrid x:Name="GridStreet" AutoGenerateColumns="True" CanUserAddRows="True" CanUserDeleteRows="True"/>
+                <DataGrid ItemsSource="{Binding Streets}"
+                          AutoGenerateColumns="False"
+                          CanUserAddRows="True" CanUserDeleteRows="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Название" Binding="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Width="*"/>
+                        <DataGridTextColumn Header="Участок (ID)" Binding="{Binding AreaId, UpdateSourceTrigger=PropertyChanged}" Width="120"/>
+                    </DataGrid.Columns>
+                </DataGrid>
             </TabItem>
+
             <TabItem Header="Дни недели (dayweek)">
-                <DataGrid x:Name="GridDayweek" AutoGenerateColumns="True" CanUserAddRows="True" CanUserDeleteRows="True"/>
+                <DataGrid ItemsSource="{Binding DayWeeks}"
+                          AutoGenerateColumns="False"
+                          CanUserAddRows="True" CanUserDeleteRows="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Название" Binding="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
             </TabItem>
+
             <TabItem Header="Статусы (status)">
-                <DataGrid x:Name="GridStatus" AutoGenerateColumns="True" CanUserAddRows="True" CanUserDeleteRows="True"/>
+                <DataGrid ItemsSource="{Binding Statuses}"
+                          AutoGenerateColumns="False"
+                          CanUserAddRows="True" CanUserDeleteRows="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Название" Binding="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
             </TabItem>
         </TabControl>
     </DockPanel>
