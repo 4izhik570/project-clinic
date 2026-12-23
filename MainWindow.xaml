@@ -24,14 +24,19 @@
                 <MenuItem Header="Ведение справочника врачей" Click="BtnDictEmployees_Click"/>
             </MenuItem>
 
-            <!-- Врач (пример) -->
+            <!-- Врач -->
             <MenuItem x:Name="DoctorMenu" Header="Приём пациентов">
                 <MenuItem Header="Мои записи" Click="BtnMyVisits_Click"/>
             </MenuItem>
 
-            <!-- Оператор (пример) -->
+            <!-- Оператор -->
             <MenuItem x:Name="OperatorMenu" Header="Регистратура">
                 <MenuItem Header="Запись на приём" Click="BtnAppointment_Click"/>
+            </MenuItem>
+            
+            <!-- Руководитель -->
+            <MenuItem x:Name="ManagerMenu" Header="Руководитель">
+                <MenuItem Header="Анализ заболеваемости" Click="BtnMorbidityReport_Click"/>
             </MenuItem>
         </Menu>
 

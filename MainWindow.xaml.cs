@@ -30,10 +30,10 @@ namespace MIS_Clinic
 
         private void ConfigureMenuByRole()
         {
-            // Скрываем всё по умолчанию
             AdminMenu.Visibility = Visibility.Collapsed;
             DoctorMenu.Visibility = Visibility.Collapsed;
             OperatorMenu.Visibility = Visibility.Collapsed;
+            ManagerMenu.Visibility = Visibility.Collapsed;
 
             switch (_currentUser.RoleName?.ToLower())
             {
@@ -45,6 +45,9 @@ namespace MIS_Clinic
                     break;
                 case "регистратор":
                     OperatorMenu.Visibility = Visibility.Visible;
+                    break;
+                case "руководитель":
+                    ManagerMenu.Visibility = Visibility.Visible;
                     break;
             }
         }
@@ -88,6 +91,12 @@ namespace MIS_Clinic
                 DoctorWindow win = new DoctorWindow(empId, _currentUser.Fio);
                 win.ShowDialog();
             }
+        }
+
+        private void BtnMorbidityReport_Click(object sender, RoutedEventArgs e)
+        {
+            ReportsWindow win = new ReportsWindow();
+            win.ShowDialog();
         }
     }
 }

@@ -5,19 +5,22 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:MIS_Clinic"
         mc:Ignorable="d"
-        Title="AppointmentWindow" Height="450" Width="800">
+        Title="Запись на приём" Height="450" Width="800">
     <DockPanel Margin="10">
         <!-- Панель управления -->
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
             <TextBlock Text="Врач:" VerticalAlignment="Center" Margin="0,0,6,0"/>
             <ComboBox x:Name="CmbEmp" Width="240" Height="28"
+                      ItemsSource="{Binding Employees}"
+                      SelectedItem="{Binding SelectedEmp, UpdateSourceTrigger=PropertyChanged}"
                       DisplayMemberPath="Display" SelectedValuePath="Id"/>
 
             <TextBlock Text="Начало недели (пн):" VerticalAlignment="Center" Margin="16,0,6,0"/>
-            <DatePicker x:Name="DpWeekStart" Width="140" Height="28"/>
+            <DatePicker Width="140" Height="28"
+                        SelectedDate="{Binding WeekStart, UpdateSourceTrigger=PropertyChanged}"/>
 
             <Button Content="Показать расписание" Width="160" Height="28"
-                    Margin="16,0,0,0" Click="BtnShow_Click"/>
+                    Margin="16,0,0,0" Command="{Binding ShowScheduleCommand}"/>
         </StackPanel>
 
         <!-- Подсказка -->

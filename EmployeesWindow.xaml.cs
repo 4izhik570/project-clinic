@@ -1,4 +1,5 @@
-﻿using Npgsql;
+﻿using MIS_Clinic.ModelsMVVM;
+using Npgsql;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
