@@ -12,6 +12,11 @@ namespace MIS_Clinic.ViewModelsMVVM
         private readonly int _empId;
 
         public string SlotInfo { get; }
+        public int? DoctorArea { get; }
+        public bool IsTherapist { get; }
+        public string DoctorAreaDisplay => IsTherapist
+            ? (DoctorArea.HasValue ? DoctorArea.Value.ToString() : "—")
+            : "";
 
         public ObservableCollection<PatientItem> Patients { get; } = new();
 
@@ -37,6 +42,8 @@ namespace MIS_Clinic.ViewModelsMVVM
             _empId = empId;
             _patientService = patientService;
             SlotInfo = $"Слот: {dateKey}, {timeLabel}";
+            IsTherapist = _patientService.IsTherapist(_empId);
+            DoctorArea = IsTherapist ? _patientService.GetDoctorArea(_empId) : null;
             LoadPatients();
         }
 

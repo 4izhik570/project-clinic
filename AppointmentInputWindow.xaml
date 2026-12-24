@@ -10,6 +10,7 @@
         ResizeMode="NoResize">
     <Window.Resources>
         <local:NullToCollapsedConverter x:Key="NullToCollapsedConverter"/>
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
     </Window.Resources>
     <Grid Margin="15">
         <Grid.RowDefinitions>
@@ -55,6 +56,7 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
 
                 <TextBlock Grid.Row="0" Grid.Column="0" Text="ФИО:" Foreground="Gray"/>
@@ -78,6 +80,9 @@
 
                 <TextBlock Grid.Row="6" Grid.Column="0" Text="Участок:" Foreground="Gray" Margin="0,4,0,0"/>
                 <TextBlock Grid.Row="6" Grid.Column="1" Text="{Binding SelectedPatient.AreaId}" Margin="0,4,0,0"/>
+
+                <TextBlock Grid.Row="7" Grid.Column="0" Text="Участок врача:" Foreground="Gray" Margin="0,4,0,0"/>
+                <TextBlock Grid.Row="7" Grid.Column="1" Text="{Binding DoctorAreaDisplay}" FontWeight="Bold" Margin="0,4,0,0"/>
             </Grid>
         </Border>
 

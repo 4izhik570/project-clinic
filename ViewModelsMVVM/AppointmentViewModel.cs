@@ -139,7 +139,7 @@ namespace MIS_Clinic.ViewModelsMVVM
                 if (!doctorArea.HasValue || !patientArea.HasValue || doctorArea != patientArea)
                 {
                     System.Windows.MessageBox.Show(
-                        "Участок пациента не совпадает с участком терапевта. Запись невозможна.");
+                        "Запись невозможна. Участок пациента не совпадает с участком терапевта (в базе изменился участок прямо во время записи)");
                     return;
                 }
             }
