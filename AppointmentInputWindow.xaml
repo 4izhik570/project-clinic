@@ -5,22 +5,31 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:MIS_Clinic"
         mc:Ignorable="d"
-        Title="Запись на приём" Height="220" Width="420"
+        Title="Запись на приём" Height="420" Width="480"
         WindowStartupLocation="CenterOwner"
         ResizeMode="NoResize">
+    <Window.Resources>
+        <local:NullToCollapsedConverter x:Key="NullToCollapsedConverter"/>
+    </Window.Resources>
     <Grid Margin="15">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
+            <!-- SlotInfo -->
             <RowDefinition Height="Auto"/>
+            <!-- Пациент: -->
             <RowDefinition Height="Auto"/>
+            <!-- ComboBox -->
+            <RowDefinition Height="Auto"/>
+            <!-- Информация о пациенте -->
             <RowDefinition Height="*"/>
+            <!-- Кнопки -->
         </Grid.RowDefinitions>
 
         <TextBlock Grid.Row="0" Text="{Binding SlotInfo}" FontWeight="Bold" Margin="0,0,0,12"/>
 
         <TextBlock Grid.Row="1" Text="Пациент:" Margin="0,0,0,4"/>
 
-        <ComboBox Grid.Row="2" 
+        <ComboBox Grid.Row="2"
                   ItemsSource="{Binding Patients}"
                   SelectedItem="{Binding SelectedPatient, UpdateSourceTrigger=PropertyChanged}"
                   DisplayMemberPath="Fio"
@@ -29,11 +38,54 @@
                   IsTextSearchEnabled="True"
                   TextSearch.TextPath="Fio"/>
 
-        <StackPanel Grid.Row="3" Orientation="Horizontal"
+        <!-- Блок информации о выбранном пациенте -->
+        <Border Grid.Row="3" BorderBrush="LightGray" BorderThickness="1"
+                Padding="10" Margin="0,12,0,0"
+                Visibility="{Binding SelectedPatient, Converter={StaticResource NullToCollapsedConverter}}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="120"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="ФИО:" Foreground="Gray"/>
+                <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding SelectedPatient.Fio}"/>
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="СНИЛС:" Foreground="Gray" Margin="0,4,0,0"/>
+                <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SelectedPatient.Snils}" Margin="0,4,0,0"/>
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="Дата рождения:" Foreground="Gray" Margin="0,4,0,0"/>
+                <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding SelectedPatient.Birthdate, StringFormat=dd.MM.yyyy}" Margin="0,4,0,0"/>
+
+                <TextBlock Grid.Row="3" Grid.Column="0" Text="Полис:" Foreground="Gray" Margin="0,4,0,0"/>
+                <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding SelectedPatient.Polis}" Margin="0,4,0,0"/>
+
+                <TextBlock Grid.Row="4" Grid.Column="0" Text="Пол:" Foreground="Gray" Margin="0,4,0,0"/>
+                <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding SelectedPatient.Pol}" Margin="0,4,0,0"/>
+
+                <TextBlock Grid.Row="5" Grid.Column="0" Text="Адрес:" Foreground="Gray" Margin="0,4,0,0"/>
+                <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding SelectedPatientAddress}" Margin="0,4,0,0"
+                           TextWrapping="Wrap"/>
+
+                <TextBlock Grid.Row="6" Grid.Column="0" Text="Участок:" Foreground="Gray" Margin="0,4,0,0"/>
+                <TextBlock Grid.Row="6" Grid.Column="1" Text="{Binding SelectedPatient.AreaId}" Margin="0,4,0,0"/>
+            </Grid>
+        </Border>
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal"
                     HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,20,0,0">
             <Button Content="Записать" Width="110" Height="32" Margin="0,0,10,0"
                     IsDefault="True" Command="{Binding SaveCommand}"/>
-            <Button Content="Отмена" Width="100" Height="32" 
+            <Button Content="Отмена" Width="100" Height="32"
                     IsCancel="True" Command="{Binding CancelCommand}"/>
         </StackPanel>
     </Grid>

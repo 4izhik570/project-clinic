@@ -21,7 +21,18 @@ public class ComboItem
 }
 public class PatientItem
 {
-        public string Snils { get; set; }      // скрытое значение (ID)
-        public string Fio { get; set; }        // отображаемый текст
-        public string Display => $"{Fio} ({Snils})"; // можно показывать и то, и другое
+    public string Snils { get; set; } = null!;
+    public string CardNum { get; set; } = null!;
+    public long Polis { get; set; }
+    public string Fio { get; set; } = null!;
+    public string Pol { get; set; } = null!;          // string
+    public DateTime Birthdate { get; set; }           // DateTime
+    public string Workplace { get; set; } = null!;
+    public int Streetid { get; set; }
+    public string StreetName { get; set; }
+    public string HouseNum { get; set; } = null!;
+    public string FlatNum { get; set; } = null!;
+    public int? AreaId { get; set; }
+
+    public string Display => $"{Fio} ({Snils})";
 }

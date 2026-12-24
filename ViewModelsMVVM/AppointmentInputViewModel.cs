@@ -20,6 +20,18 @@ namespace MIS_Clinic.ViewModelsMVVM
 
         public event Action<string> RequestCloseWithResult;
 
+        // Адрес одной строкой — зависит от SelectedPatient
+        public string SelectedPatientAddress =>
+            SelectedPatient == null
+                ? ""
+                : $"{SelectedPatient.StreetName}, д. {SelectedPatient.HouseNum}, кв. {SelectedPatient.FlatNum}";
+
+        // При смене выбранного пациента уведомляем UI, что адрес тоже изменился
+        partial void OnSelectedPatientChanged(PatientItem value)
+        {
+            OnPropertyChanged(nameof(SelectedPatientAddress));
+        }
+
         public AppointmentInputViewModel(string dateKey, string timeLabel, int empId, IPatientService patientService)
         {
             _empId = empId;
@@ -34,7 +46,7 @@ namespace MIS_Clinic.ViewModelsMVVM
         private void LoadPatients()
         {
             Patients.Clear();
-            foreach (var p in _patientService.GetPatientsForDoctor(_empId))
+            foreach (var p in _patientService.GetAllPatients())
                 Patients.Add(p);
         }
 
@@ -47,12 +59,12 @@ namespace MIS_Clinic.ViewModelsMVVM
                 return;
             }
 
-            // Страховочная проверка участка (на случай, если данные изменились)
+            // Проверка участка, если врач — терапевт
             bool therapist = _patientService.IsTherapist(_empId);
             if (therapist)
             {
                 int? doctorArea = _patientService.GetDoctorArea(_empId);
-                int? patientArea = _patientService.GetPatientArea(SelectedPatient.Snils);
+                int? patientArea = SelectedPatient.AreaId;   // уже загружен в DTO
 
                 if (!doctorArea.HasValue || !patientArea.HasValue || doctorArea != patientArea)
                 {
