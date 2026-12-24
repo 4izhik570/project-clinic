@@ -1,0 +1,48 @@
+﻿<Window x:Class="MIS_Clinic.NurseWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MIS_Clinic"
+        mc:Ignorable="d"
+        Title="NurseWindow" Height="450" Width="800">
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="300"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"
+                   Text="{Binding NurseFio, StringFormat=Медсестра: {0}}"
+                   FontWeight="Bold" FontSize="16" Margin="0,0,0,10"/>
+
+        <DockPanel Grid.Row="1" Grid.Column="0" Margin="0,0,10,0">
+            <TextBlock DockPanel.Dock="Top" Text="Пациенты с назначениями:" Margin="0,0,0,4"/>
+            <ListBox ItemsSource="{Binding Patients}"
+                     SelectedItem="{Binding SelectedPatient, UpdateSourceTrigger=PropertyChanged}"
+                     DisplayMemberPath="Display"/>
+        </DockPanel>
+
+        <DockPanel Grid.Row="1" Grid.Column="1">
+            <TextBlock DockPanel.Dock="Top" Text="Назначения:" Margin="0,0,0,4"/>
+            <Button DockPanel.Dock="Bottom" Content="Выполнено"
+                    Width="140" Height="32" Margin="0,10,0,0"
+                    HorizontalAlignment="Right"
+                    Command="{Binding MarkDoneCommand}"/>
+            <DataGrid ItemsSource="{Binding Procedures}"
+                      SelectedItem="{Binding SelectedProcedure}"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      CanUserAddRows="False">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Процедура" Binding="{Binding TypeCaseName}" Width="*"/>
+                    <DataGridTextColumn Header="Осталось" Binding="{Binding Quantity}" Width="100"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </DockPanel>
+    </Grid>
+</Window>

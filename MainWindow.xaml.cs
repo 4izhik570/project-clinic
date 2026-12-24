@@ -34,6 +34,7 @@ namespace MIS_Clinic
             DoctorMenu.Visibility = Visibility.Collapsed;
             OperatorMenu.Visibility = Visibility.Collapsed;
             ManagerMenu.Visibility = Visibility.Collapsed;
+            NurseMenu.Visibility = Visibility.Collapsed;
 
             switch (_currentUser.RoleName?.ToLower())
             {
@@ -48,6 +49,9 @@ namespace MIS_Clinic
                     break;
                 case "руководитель":
                     ManagerMenu.Visibility = Visibility.Visible;
+                    break;
+                case "медсестра":
+                    NurseMenu.Visibility= Visibility.Visible;
                     break;
             }
         }
@@ -96,6 +100,12 @@ namespace MIS_Clinic
         private void BtnMorbidityReport_Click(object sender, RoutedEventArgs e)
         {
             ReportsWindow win = new ReportsWindow();
+            win.ShowDialog();
+        }
+
+        private void BtnNurseProcedures_Click(object sender, RoutedEventArgs e)
+        {
+            var win = new NurseWindow(_currentUser);
             win.ShowDialog();
         }
     }

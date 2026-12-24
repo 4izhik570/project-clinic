@@ -38,6 +38,9 @@
             <MenuItem x:Name="ManagerMenu" Header="Руководитель">
                 <MenuItem Header="Анализ заболеваемости" Click="BtnMorbidityReport_Click"/>
             </MenuItem>
+            <MenuItem x:Name="NurseMenu" Header="Медсестра">
+                <MenuItem Header="Выполнение процедур" Click="BtnNurseProcedures_Click"/>
+            </MenuItem>
         </Menu>
 
         <!-- Основная область -->
