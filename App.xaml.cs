@@ -12,7 +12,7 @@ namespace MIS_Clinic
         protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
-
+            QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
             var loginWindow = new LoginWindow();
             loginWindow.Show();
         }
