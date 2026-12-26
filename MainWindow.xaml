@@ -32,6 +32,7 @@
             <!-- Оператор -->
             <MenuItem x:Name="OperatorMenu" Header="Регистратура">
                 <MenuItem Header="Запись на приём" Click="BtnAppointment_Click"/>
+                <MenuItem Header="Справочник пациентов" Click="BtnPatientDict_Click"/>
             </MenuItem>
             
             <!-- Руководитель -->

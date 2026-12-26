@@ -101,5 +101,11 @@ namespace MIS_Clinic
             var win = new NurseWindow(_currentUser);
             win.ShowDialog();
         }
+
+        private void BtnPatientDict_Click(object sender, RoutedEventArgs e)
+        {
+            var win = new PatientsWindow();
+            win.ShowDialog();
+        }
     }
 }
