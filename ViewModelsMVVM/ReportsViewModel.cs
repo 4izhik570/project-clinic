@@ -129,9 +129,7 @@ namespace MIS_Clinic.ViewModelsMVVM
                 StrokeColor = OxyColors.SteelBlue,
                 StrokeThickness = 1,
                 LabelPlacement = LabelPlacement.Inside,
-                LabelFormatString = "{0}",
-                XAxisKey = "ValueAxis",      // значения — по горизонтальной оси X
-                YAxisKey = "CategoryAxis"    // категории — по вертикальной оси Y
+                LabelFormatString = "{0}"
             };
 
             foreach (var d in data)
@@ -150,7 +148,6 @@ namespace MIS_Clinic.ViewModelsMVVM
                 System.Windows.MessageBox.Show("Сначала постройте отчёт.");
                 return;
             }
-
             var dlg = new Microsoft.Win32.SaveFileDialog
             {
                 Filter = "PDF-файл (*.pdf)|*.pdf",

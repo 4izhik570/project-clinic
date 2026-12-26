@@ -58,7 +58,7 @@ namespace MIS_Clinic.ModelsMVVM
                     {
                         // ===== Лист 1 =====
                         col.Item().AlignCenter().Text(title).FontSize(18).Bold();
-                        col.Item().AlignCenter().PaddingBottom(10).Text(subtitle).FontSize(14).Italic();
+                        col.Item().AlignCenter().PaddingBottom(10).Text(subtitle).FontSize(14).Bold();
                         if (plotPng != null && plotPng.Length > 0)
                             col.Item().AlignCenter().Image(plotPng).FitWidth();
                         else
@@ -69,7 +69,7 @@ namespace MIS_Clinic.ModelsMVVM
 
                         // ===== Лист 2 =====
                         col.Item().AlignCenter().Text(title).FontSize(16).Bold();
-                        col.Item().AlignCenter().PaddingBottom(10).Text(subtitle).FontSize(12).Italic();
+                        col.Item().AlignCenter().PaddingBottom(10).Text(subtitle).FontSize(12).Bold();
                         col.Item().Table(table =>
                         {
                             table.ColumnsDefinition(c =>

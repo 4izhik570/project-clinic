@@ -33,6 +33,7 @@ namespace MIS_Clinic.ViewModelsMVVM
                 Diagnoses.Add(d);
 
             CurrentDiagnosis = Diagnoses.FirstOrDefault(d => d.Id == visit.MainDiagId);
+            SelectedDiagnosis = CurrentDiagnosis;
         }
 
         [RelayCommand]
@@ -41,6 +42,7 @@ namespace MIS_Clinic.ViewModelsMVVM
             if (SelectedDiagnosis == null) return;
             VisitService.SaveDiagnosis(_visit.VisitScheduleId, SelectedDiagnosis.Id);
             CurrentDiagnosis = SelectedDiagnosis;
+            _visit.MainDiagId = SelectedDiagnosis.Id;
         }
 
         // Событие для открытия окна назначений — View подпишется
