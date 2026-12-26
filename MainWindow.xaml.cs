@@ -55,39 +55,32 @@ namespace MIS_Clinic
                     break;
             }
         }
-
-        // Обработчик кнопки "Ведение справочников"
         private void BtnDictionaries_Click(object sender, RoutedEventArgs e)
         {
             DictionariesWindow win = new DictionariesWindow();
             win.ShowDialog();
         }
 
-        // Обработчик кнопки "Формирование расписания поликлиники"
         private void BtnSchedule_Click(object sender, RoutedEventArgs e)
         {
             ScheduleWindow win = new ScheduleWindow();
             win.ShowDialog();
         }
-        // Обработчик кнопки "Формирование расписания приёма"
         private void BtnVisitSchedule_Click(object sender, RoutedEventArgs e)
         {
             VisitScheduleWindow win = new VisitScheduleWindow();
             win.ShowDialog();
         }
-        // Обработчик кнопки "Запись на приём"
         private void BtnAppointment_Click(object sender, RoutedEventArgs e)
         {
             AppointmentWindow win = new AppointmentWindow();
             win.ShowDialog();
         }
-        // Обработчик кнопки "Ведение справочника врачей"
         private void BtnDictEmployees_Click(object sender, RoutedEventArgs e)
         {
             EmployeesWindow win = new EmployeesWindow();
             win.ShowDialog();
         }
-        // Обработчик кнопки "Мои записи"
         private void BtnMyVisits_Click(object sender, RoutedEventArgs e)
         {
             if (_currentUser.EmpId is int empId)

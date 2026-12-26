@@ -24,8 +24,4 @@
     <PackageReference Include="QuestPDF" Version="2026.9.2" />
   </ItemGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\Clinic.BLL\Clinic.BLL.csproj" />
-  </ItemGroup>
-
 </Project>

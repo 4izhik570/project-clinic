@@ -1,7 +1,4 @@
-﻿using MIS_Clinic.ModelsMVVM;
-using MIS_Clinic.Models;
-
-namespace MIS_Clinic.ModelsMVVM
+﻿namespace MIS_Clinic.ModelsMVVM
 {
     public interface IAppointmentService
     {

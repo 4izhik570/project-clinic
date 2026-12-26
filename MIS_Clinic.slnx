@@ -1,6 +1,3 @@
 <Solution>
-  <Project Path="../Clinic.BLL/Clinic.BLL.csproj" />
-  <Project Path="../Clinic.DAL/Clinic.DAL.csproj" />
-  <Project Path="../Clinic.Domain/Clinic.Domain.csproj" />
   <Project Path="MIS_Clinic.csproj" />
 </Solution>
